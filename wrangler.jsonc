@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "teal-seashell-db",
       // Replace with the id printed by: npx wrangler d1 create teal-seashell-db
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "e7d63a77-e854-4a47-aa5a-2467142e2db2",
       "migrations_dir": "migrations"
     }
   ],
