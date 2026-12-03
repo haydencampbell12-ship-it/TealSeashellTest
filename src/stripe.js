@@ -1,9 +1,12 @@
 import { PRICING, PROPERTY, DAMAGE_HOLD } from "./config.js";
 
 const API_DEFAULT = "https://api.stripe.com/v1";
+// Every request uses this Stripe version, so the test sandbox and the live account
+// behave the same no matter which version each account defaults to.
+const STRIPE_VERSION = "2026-09-30.endive";
 
 async function stripe(env, method, path, params, idempotencyKey) {
-  const headers = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` };
+  const headers = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Stripe-Version": STRIPE_VERSION };
   if (params) headers["Content-Type"] = "application/x-www-form-urlencoded";
   if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
   const res = await fetch((env.STRIPE_API_BASE || API_DEFAULT) + path, { method, headers, body: params ? params : undefined });
@@ -59,7 +62,7 @@ export async function createCheckout(env, req, expiresAtSec) {
     cancel_url: `${site}/`,
     // Cards only (Apple Pay, Google Pay and Link still show). Bank payments can take
     // days to clear, longer than the hold on the dates, and can't carry a damage hold.
-    "payment_method_types[0]": "card",
+    "allowed_payment_method_types[0]": "card",
     "metadata[request_id]": req.id,
     "payment_intent_data[metadata][request_id]": req.id,
     "payment_intent_data[description]": `${PROPERTY.name}: ${req.check_in} to ${req.check_out}`,
@@ -111,6 +114,9 @@ export async function placeHold(env, req, attempt = 1) {
     customer: req.stripe_customer_id,
     payment_method: req.stripe_payment_method_id,
     capture_method: "manual",
+    // Card on file, no redirects possible: the guest isn't there to complete one
+    "automatic_payment_methods[enabled]": "true",
+    "automatic_payment_methods[allow_redirects]": "never",
     confirm: "true",
     off_session: "true",
     description: `Refundable damage hold: ${PROPERTY.name}, ${req.check_in} to ${req.check_out}`,
