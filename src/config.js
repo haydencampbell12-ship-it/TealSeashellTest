@@ -28,14 +28,27 @@ export const PROPERTY = {
   // Photos live in public/img/photos/ (full size + "-sm" thumbnail, both .webp).
   // The first five show on the home page; all of them show on /photos.
   photos: [
-    { src: "/img/photos/studio.webp", thumb: "/img/photos/studio-sm.webp", alt: "The studio: bed, sofa and kitchenette under white beamed ceilings" },
-    { src: "/img/photos/living-kitchen.webp", thumb: "/img/photos/living-kitchen-sm.webp", alt: "Looking from the bed toward the TV, breakfast bar and kitchenette" },
+    { src: "/img/photos/studio-wide.webp", thumb: "/img/photos/studio-wide-sm.webp", alt: "The studio: king bed, sofa and TV under white beamed ceilings, looking toward the door" },
+    { src: "/img/photos/studio-kitchen.webp", thumb: "/img/photos/studio-kitchen-sm.webp", alt: "King bed with a reclaimed-wood headboard, looking toward the kitchenette and breakfast bar" },
     { src: "/img/photos/gulf-view.webp", thumb: "/img/photos/gulf-view-sm.webp", alt: "The Gulf framed by the building's vintage breeze-block walls" },
     { src: "/img/photos/pool.webp", thumb: "/img/photos/pool-sm.webp", alt: "Beachfront pool and sun deck at Fontainebleau Terrace" },
     { src: "/img/photos/beach-deck.webp", thumb: "/img/photos/beach-deck-sm.webp", alt: "Covered deck right above the sand, looking down the beach" },
+    { src: "/img/photos/bed.webp", thumb: "/img/photos/bed-sm.webp", alt: "King bed with seashell pillows, wall lamps and plantation shutters" },
+    { src: "/img/photos/bed-door.webp", thumb: "/img/photos/bed-door-sm.webp", alt: "The king bed and sofa by the shuttered window" },
+    { src: "/img/photos/headboard.webp", thumb: "/img/photos/headboard-sm.webp", alt: "Reclaimed-wood headboard with reading lamps, shelves and a sea-life mirror" },
+    { src: "/img/photos/sofa.webp", thumb: "/img/photos/sofa-sm.webp", alt: "Leather sofa with watercolor seashell art and coastal pillows" },
+    { src: "/img/photos/kitchen.webp", thumb: "/img/photos/kitchen-sm.webp", alt: "Kitchenette with microwave, two-burner cooktop, Keurig and full-size fridge" },
+    { src: "/img/photos/breakfast-bar.webp", thumb: "/img/photos/breakfast-bar-sm.webp", alt: "Breakfast bar with three stools under a pier painting" },
+    { src: "/img/photos/vanity.webp", thumb: "/img/photos/vanity-sm.webp", alt: "Bathroom vanity with a navy mirror and shelf of towels and toiletries" },
+    { src: "/img/photos/shower.webp", thumb: "/img/photos/shower-sm.webp", alt: "Shower with a seashell curtain and towel shelves" },
+    { src: "/img/photos/towels.webp", thumb: "/img/photos/towels-sm.webp", alt: "Fresh bath towels, toiletries, hair dryer and striped beach towels" },
+    { src: "/img/photos/beach-gear.webp", thumb: "/img/photos/beach-gear-sm.webp", alt: "Closet with beach chairs, an umbrella, hangers and a fan" },
     { src: "/img/photos/covered-deck.webp", thumb: "/img/photos/covered-deck-sm.webp", alt: "Shaded deck with teal Adirondack chairs" },
-    { src: "/img/photos/kitchenette.webp", thumb: "/img/photos/kitchenette-sm.webp", alt: "Kitchenette with two-burner cooktop, coffee maker and cookware" },
-    { src: "/img/photos/kitchen-bath.webp", thumb: "/img/photos/kitchen-bath-sm.webp", alt: "Kitchenette and bathroom vanity" }
+    { src: "/img/photos/beach-pier.webp", thumb: "/img/photos/beach-pier-sm.webp", alt: "White sand and the pier, steps from Fontainebleau Terrace" },
+    { src: "/img/photos/beach-drinks.webp", thumb: "/img/photos/beach-drinks-sm.webp", alt: "Frozen drinks on the deck overlooking the beach" },
+    { src: "/img/photos/shell-art.webp", thumb: "/img/photos/shell-art-sm.webp", alt: "Watercolor seashell art on the shelf" },
+    { src: "/img/photos/seagull-sign.webp", thumb: "/img/photos/seagull-sign-sm.webp", alt: "Coastal decor in the bathroom" },
+    { src: "/img/photos/beach-sign.webp", thumb: "/img/photos/beach-sign-sm.webp", alt: "The BEACH sign over the front door" }
   ]
 };
 
